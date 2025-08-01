@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+        var products=[];
+        
+        var product={};
+        function LoadProducts(){
+            document.querySelector("tbody").innerHTML="";
+            for(var item of products)
+        {
+            var tr= document.createElement("tr");
+            var tdName= document.createElement("td");
+            var tdPrice = document.createElement("td");
+            var tdCity= document.createElement("td");
+
+            tdName.innerHTML=item.Name;
+            tdPrice.innerHTML=item.Price;
+            tdCity.innerHTML=item.City;
+
+            tr.appendChild(tdName);
+            tr.appendChild(tbPrice);
+            tr.appendChild(tdCity);
+
+            document.querySelector("tbody").appendChild(tr);
+
+
+        }
+        }
+        function bodyload(){
+            LoadProducts();
+
+        }
+        function AddClick(){
+            product={
+                "Name": document.getElementById("txtName").value,
+                "Price": document.getElementById("txtPrice").value,
+                "City": document.getElementById("txtCities").value
+
+            }
+            products.push(product);
+            LoadProducts();
+            alert("Added successfully");
+            document.getElementById("txtName").value="";
+            document.getElementById("txtPrice").value="";
+
+        }
+
+    </script>
+</head>
+<body onload="bodyload()"  class="container-fluid">
+    <div class="row">
+        <div class="col-3">
+            <div>
+                <h3>Add New Product</h3>
+                <dl>
+                    <dt>Name</dt>
+                    <dd>
+                        <input type="text" id="txtname" class="form-control">
+                    </dd>
+                    <dt>price</dt>
+                    <dd>
+                        <input type="text" id="txtPrice" class="form-control">
+                    </dd>
+                    <dl>Shipped to</dl>
+                    <dd>
+                        <select class="form-select" id="lstCities">
+                            <option>Delhi</option>
+                            <option>Ranchi</option>
+                        </select>
+                    </dd>
+                </dl>
+                <button onclick="AddClick()" class="btn btn-primary w-100">Add Product</button>
+
+            </div>
+        </div>
+        <div class="col-9">
+            <h2>Product List</h2>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Shipped</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    
+</body>
+</html>

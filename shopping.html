@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">>
+
+</head>
+<body>
+    <header>
+        <h1><span class="bi bi-cart3"></span>Fakestore Shopping</h1>
+    </header>
+    <section class="row">
+        <div class="col-3">
+            <label class="form-label">Select Category</label>
+            <div>
+                <select id="1stCategories" class="form-select">
+
+                </select>
+            </div>
+
+        </div>
+        <div class="col-6">
+            <div id="catelog" class="d-flex overflow-auto flex-wrap" style="height: 400px;">
+
+            </div>
+
+        </div>
+        <div class="col-2">
+            <button class="btn btn-danger w-100">
+                <span class="bi bi-cart4"></span> [<span id="lblCount"></span>]
+                Your Cart Items
+            </button>
+
+        </div>
+
+    </section>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

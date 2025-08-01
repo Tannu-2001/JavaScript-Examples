@@ -1,0 +1,18 @@
+
+<script>
+    var product={
+        "Name": "",
+        "Price":0,
+        "Qty":0,
+        "Total":function(){
+            return this.Qty * this.Price;
+        },
+        "print":function(){
+            document.write(`Name=${this.Name}<br>Price=${this.Price}<br>Qty=${this.Qty}<br>Total=${this.Total()}`);
+        }
+    }
+    product.Name=prompt("Enter Name");
+    product.Price=parseFloat(prompt("Enter Price"));
+    product.Qty=parseInt(prompt("Enter Quantity"));
+    Product.PrintS();
+</script>
